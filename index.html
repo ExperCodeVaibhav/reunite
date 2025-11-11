@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CAABAA • Premium Car Community</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav-left">
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="tabs" id="tabs">
+        <li><a class="tab active" href="#">Home</a></li>
+        <li><a class="tab" href="#">Shop</a></li>
+        <li><a class="tab" href="#">New Arrivals</a></li>
+        <li><a class="tab" href="#">Visit Us</a></li>
+      </ul>
+    </nav>
+
+    <a class="brand" href="#">CAABAA</a>
+
+    <div class="actions">
+      <button class="icon-btn" title="Notifications">
+        <span class="badge">3</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0v4l1.5 3H4.5L6 12V8Z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M9 19a3 3 0 0 0 6 0" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      </button>
+      <button class="icon-btn" title="Cart">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12zM6 6l-2-2" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="avatar-btn" title="Profile">
+        <img src="https://api.dicebear.com/9.x/notionists/svg?seed=Mahendra" alt="Profile"/>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Hero banner">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-content">
+        <h1 class="hero-title">Welcome to CAABAA</h1>
+        <p class="hero-subtitle">India's Premier Car Enthusiast Community</p>
+        <div class="hero-stats">
+          <div class="stat-item"><span class="stat-num">50K+</span><span class="stat-label">Members</span></div>
+          <div class="stat-item"><span class="stat-num">10K+</span><span class="stat-label">Cars</span></div>
+          <div class="stat-item"><span class="stat-num">1M+</span><span class="stat-label">Posts</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-sheet" aria-hidden="true"></div>
+    <div class="hero-particles" aria-hidden="true">
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+      <span class="particle"></span>
+    </div>
+  </section>
+
+  <section class="profile container reveal">
+    <div class="profile-left">
+      <img class="avatar-lg" src="https://api.dicebear.com/9.x/notionists-neutral/svg?seed=Mahendra" alt="Mahendra avatar"/>
+      <div class="person">
+        <h2 class="name">MAHENDRA JAJRA <span class="verify" title="Verified">✔</span></h2>
+        <p class="role">Car Enthusiast & Content Creator</p>
+        <button class="follow-btn" id="followBtn"><i class="fas fa-user-plus"></i> Follow</button>
+      </div>
+    </div>
+    <div class="profile-actions">
+      <button class="chip"><i class="fas fa-users"></i> Community</button>
+      <button class="chip"><i class="fas fa-edit"></i> Editor</button>
+      <button class="chip"><i class="fas fa-shopping-bag"></i> Marketplace</button>
+    </div>
+  </section>
+
+  <main class="container comunity-section">
+    <section class="cards-section">
+      <template id="cardTpl">
+        <article class="card reveal">
+          <div class="thumb">
+            <img alt="thumb"/>
+            <span class="ribbon">BUYER'S GUIDE</span>
+            <span class="duration" hidden>01:22</span>
+          </div>
+          <h3 class="title"></h3>
+        </article>
+      </template>
+
+      <div class="slider-section reveal">
+        <div class="slider-header">
+          <h3 class="slider-title"><i class="fas fa-stream"></i> More From Community</h3>
+          <div class="slider-controls">
+            <button id="sliderPrev" class="slider-btn" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+            <button id="sliderNext" class="slider-btn" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+        <div class="car-slider" id="carSlider">
+          <div class="slider-track" id="sliderTrack"></div>
+        </div>
+      </div>
+    </section>
+
+<section class="community-section-wrapper">
+  <div class="community-section">
+    <aside class="sidebar">
+      <div class="logo-area">
+        <i class="fas fa-car-side" style="font-size:28px;color:var(--brand)"></i>
+        <h3>CAABAA</h3>
+      </div>
+      <ul class="menu">
+        <li class="active"><i class="fas fa-home"></i> Home</li>
+        <li><i class="fas fa-bell"></i> Notifications <span class="count">12</span></li>
+        <li><i class="fas fa-envelope"></i> Messages <span class="count">5</span></li>
+        <li><i class="fas fa-search"></i> Search</li>
+        <li class="has-sub"><i class="fas fa-star"></i> Favorites ▾
+          <ul>
+            <li>Seltos</li>
+            <li>Hyundai</li>
+            <li>Thar</li>
+          </ul>
+        </li>
+        <li><i class="fas fa-bookmark"></i> Bookmarks</li>
+        <li class="has-sub"><i class="fas fa-fire"></i> Trending ▾
+          <ul>
+            <li>Modifications</li>
+            <li>Accessories</li>
+          </ul>
+        </li>
+        <li><i class="fas fa-rocket"></i> New Launches</li>
+      </ul>
+
+      <div class="profile-mini">
+        <img src="https://api.dicebear.com/9.x/notionists/svg?seed=Amanda" alt="Amanda">
+        <div class="profile-mini-info">
+          <strong>Amanda</strong>
+          <small>View Profile</small>
+        </div>
+        <i class="fas fa-cog"></i>
+      </div>
+    </aside>
+
+    <div class="feed" id="feedContainer">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="feed-header">
+        <h2><i class="fas fa-newspaper"></i> Community Feed</h2>
+        <p class="feed-subtitle">Latest updates from car enthusiasts</p>
+      </div>
+      
+      <article class="post-card">
+        <div class="post-top-bar">
+          <div class="post-text">
+            <h3>India's only Beast...!!</h3>
+            <p>Hyundai Creta 2025 base model converted to the Land Rover look......</p>
+          </div>
+          <button class="menu-btn"><i class="fas fa-ellipsis-h"></i></button>
+        </div>
+
+        <div class="post-main">
+          <div class="post-left">
+            <div class="post-image">
+              <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&auto=format&fit=crop" alt="Modified Creta">
+                <div class="image-overlay">
+                  <button class="expand-btn"><i class="fas fa-expand"></i></button>
+                </div>
+              <!-- <button class="like-btn"><i class="far fa-heart"></i></button> -->
+               <button class="action-btn like-btn"><i class="far fa-heart"></i> 189</button>
+            </div>
+          </div>
+
+          <div class="post-right">
+            <div class="post-user-info">
+              <img src="https://api.dicebear.com/9.x/notionists/svg?seed=User1" class="post-avatar" alt="">
+              <h4>User Name</h4>
+              <p class="post-title">TITLE</p>
+              <p class="post-text-small">Hello Text</p>
+              <button class="connect-btn">Connect</button>
+            </div>
+          </div>
+        </div>
+      </article>
+     
+
+      <article class="post-card reveal">
+        <!-- Top bar -->
+        <div class="post-top-bar">
+          <div class="post-text">
+            <h3>New Thar Modification Journey</h3>
+            <p>Starting my Mahindra Thar customization project. Planning to add lift kit, LED bar, and custom interiors. Follow my journey!</p>
+          </div>
+          <button class="menu-btn"><i class="fas fa-ellipsis-h"></i></button>
+        </div>
+
+    <!-- Main split -->
+    <div class="post-main">
+      <!-- Left side (Image + actions) -->
+      <div class="post-left">
+        <div class="post-image">
+          <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=800&auto=format&fit=crop" alt="Thar">
+          <div class="image-overlay">
+            <button class="expand-btn"><i class="fas fa-expand"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side (Poll) -->
+      <div class="post-right poll-section">
+        <h4>Which mod should I do first?</h4>
+        <form class="poll-form">
+          <label><input type="radio" name="poll" value="lift"> Suspension Lift Kit</label>
+          <label><input type="radio" name="poll" value="led"> LED Light Bar</label>
+          <label><input type="radio" name="poll" value="interior"> Custom Interiors</label>
+          <label><input type="radio" name="poll" value="paint"> Matte Paint Finish</label>
+          <button type="submit" class="vote-btn">Vote</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom actions -->
+    <div class="post-actions">
+      <button class="action-btn like-btn"><i class="far fa-heart"></i> 189</button>
+      <button class="action-btn"><i class="far fa-comment"></i> 32</button>
+      <button class="action-btn"><i class="far fa-share-square"></i> Share</button>
+      <button class="action-btn"><i class="far fa-bookmark"></i></button>
+    </div>
+      </article>
+      
+      <article class="post-card reveal">
+        <div class="post-top-bar">
+          <div class="post-text">
+            <h3>India's only Beast...!!</h3>
+            <p>Hyundai Creta 2025 base model converted to the Land Rover look......</p>
+          </div>
+          <button class="menu-btn"><i class="fas fa-ellipsis-h"></i></button>
+        </div>
+
+        <div class="post-main">
+          <div class="post-left">
+            <div class="post-image">
+              <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800&auto=format&fit=crop" alt="Modified Creta">
+                <div class="image-overlay">
+                  <button class="expand-btn"><i class="fas fa-expand"></i></button>
+                </div>
+              <!-- <button class="like-btn"><i class="far fa-heart"></i></button> -->
+               <button class="action-btn like-btn"><i class="far fa-heart"></i> 189</button>
+            </div>
+          </div>
+
+          <div class="post-right">
+            <div class="post-user-info">
+              <img src="https://api.dicebear.com/9.x/notionists/svg?seed=User1" class="post-avatar" alt="">
+              <h4>User Name</h4>
+              <p class="post-title">TITLE</p>
+              <p class="post-text-small">Hello Text</p>
+              <button class="connect-btn">Connect</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      
+    </div>
+
+    <aside class="trending reveal">
+      <h3><i class="fas fa-fire"></i> Trending Now</h3>
+      <div class="trending-scroll">
+        <div class="trend">
+          <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=200&auto=format&fit=crop" alt="EV">
+          <div class="trend-content">
+            <h4>IS IT WORTH BUYING AN EV IN 2025?</h4>
+            <p><i class="fas fa-eye"></i> 12.5K views</p>
+          </div>
+        </div>
+        <div class="trend">
+          <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=200&auto=format&fit=crop" alt="Insurance">
+          <div class="trend-content">
+            <h4>New Insurance Policy on Cars</h4>
+            <p><i class="fas fa-eye"></i> 8.2K views</p>
+          </div>
+        </div>
+        <div class="trend">
+          <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=200&auto=format&fit=crop" alt="Alloy">
+          <div class="trend-content">
+            <h4>Machine-Cut Alloys at Lowest Price</h4>
+            <p><i class="fas fa-eye"></i> 15.8K views</p>
+          </div>
+        </div>
+        <div class="trend">
+          <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=200&auto=format&fit=crop" alt="SUV">
+          <div class="trend-content">
+            <h4>Top 10 SUVs Under 15 Lakhs</h4>
+            <p><i class="fas fa-eye"></i> 22.1K views</p>
+          </div>
+        </div>
+        <div class="trend">
+          <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=200&auto=format&fit=crop" alt="Performance">
+          <div class="trend-content">
+            <h4>Performance Mods for Beginners</h4>
+            <p><i class="fas fa-eye"></i> 9.7K views</p>
+          </div>
+        </div>
+        <div class="trend">
+          <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=200&auto=format&fit=crop" alt="Detailing">
+          <div class="trend-content">
+            <h4>Professional Car Detailing Guide</h4>
+            <p><i class="fas fa-eye"></i> 11.3K views</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="footer container">
+    <p>© 2025 CAABAA • Privacy • Terms • Contact</p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
